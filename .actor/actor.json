@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "job-hunter-agent",
+  "title": "Job Hunter Agent — Senior Python",
+  "version": "0.1",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "dockerfile": "./Dockerfile"
+}

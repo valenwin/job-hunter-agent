@@ -1,0 +1,40 @@
+{
+  "title": "Job Hunter Agent",
+  "description": "Daily job search for Senior Python Engineer — LinkedIn + DOU + Google Jobs → scored by Claude → sent to Gmail.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "anthropicApiKey": {
+      "title": "Anthropic API Key",
+      "type": "string",
+      "description": "Your Claude API key for job scoring.",
+      "editor": "textfield"
+    },
+    "gmailUser": {
+      "title": "Gmail address (sender)",
+      "type": "string",
+      "description": "Gmail account used to send the report.",
+      "editor": "textfield"
+    },
+    "gmailPassword": {
+      "title": "Gmail App Password",
+      "type": "string",
+      "description": "Gmail App Password (not your regular password). Generate at myaccount.google.com/apppasswords",
+      "editor": "textfield"
+    },
+    "recipientEmail": {
+      "title": "Recipient Email",
+      "type": "string",
+      "description": "Where to send the daily job report.",
+      "editor": "textfield",
+      "default": "tina.lysenok@gmail.com"
+    },
+    "apifyToken": {
+      "title": "Apify API Token (optional)",
+      "type": "string",
+      "description": "Leave empty — uses the token of the account running the Actor.",
+      "editor": "textfield"
+    }
+  },
+  "required": ["anthropicApiKey", "gmailUser", "gmailPassword"]
+}
