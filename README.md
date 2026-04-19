@@ -46,7 +46,7 @@ job-hunter-agent/
 ## ⚙️ How It Works
 
 ```
-Apify Scheduler (daily 09:00 Kyiv)
+Apify Scheduler (daily 11:00 Kyiv)
         │
         ▼
 ┌──────────────┐       ┌─────────┐
@@ -157,7 +157,7 @@ In Apify Console → left sidebar → **Schedules** → **+ New schedule**:
 | Field | Value |
 |---|---|
 | Name | `job-hunter-daily` |
-| Cron expression | `0 7 * * *` *(07:00 UTC = 09:00 Kyiv)* |
+| Cron expression | `0 8 * * *` *(08:00 UTC = 11:00 Kyiv)* |
 | Actor | `job-hunter-agent` |
 | Input | select your saved `daily-run` preset |
 
