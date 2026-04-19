@@ -302,7 +302,7 @@ _SCORE_COLORS: dict[int, tuple[str, str]] = {
 }
 
 
-def _build_rows(jobs: list[dict]) -> str:
+def _build_rows(jobs: list[dict], accent_color: str = "") -> str:
     rows = ""
     for j in jobs:
         score = j.get("score", 0)
