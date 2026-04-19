@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+             background: #f5f7fa; margin: 0; padding: 20px;">
+
+  <div style="max-width: 720px; margin: 0 auto; background: white;
+              border-radius: 12px; overflow: hidden;
+              box-shadow: 0 2px 12px rgba(0,0,0,0.07);">
+
+    <!-- Header -->
+    <div style="background: #e86a33; padding: 22px 28px; color: white;">
+      <h1 style="margin: 0; font-size: 20px;">🇺🇦 DOU Jobs — {date_str}</h1>
+      <p style="margin: 6px 0 0; color: rgba(255,255,255,0.8); font-size: 13px;">
+        Top {job_count} roles · Scored by Claude · Senior Python Engineer
+      </p>
+    </div>
+
+    <!-- Table -->
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: #f8f9fa;">
+          <th style="padding: 10px 14px; text-align: left; font-size: 11px; color: #999;
+                     font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+                     border-bottom: 2px solid #e9ecef; width: 28px;">#</th>
+          <th style="padding: 10px 14px; text-align: left; font-size: 11px; color: #999;
+                     font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+                     border-bottom: 2px solid #e9ecef;">Роль / Компанія</th>
+          <th style="padding: 10px 14px; text-align: left; font-size: 11px; color: #999;
+                     font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+                     border-bottom: 2px solid #e9ecef;">Дата</th>
+          <th style="padding: 10px 14px; text-align: center; font-size: 11px; color: #999;
+                     font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+                     border-bottom: 2px solid #e9ecef;">Score</th>
+          <th style="padding: 10px 14px; text-align: center; font-size: 11px; color: #999;
+                     font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+                     border-bottom: 2px solid #e9ecef;">Apply</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows}
+      </tbody>
+    </table>
+
+    <!-- Footer -->
+    <div style="padding: 16px 28px; background: #f8f9fa; border-top: 1px solid #e9ecef;">
+      <p style="margin: 0; font-size: 11px; color: #aaa;">
+        Надіслано автоматично · Job Hunter Agent · Apify<br>
+        Score ≥ {score_threshold} · Джерело: DOU · Останні {hours_cutoff}h
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -14,7 +14,13 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 
-_TEMPLATE_PATH = Path(__file__).parent / "email_template.html"
+_TEMPLATES = Path(__file__).parent.parent / "templates"
+
+SOURCE_ICONS = {
+    "LinkedIn": "💼",
+    "DOU":      "🇺🇦",
+}
+
 _EMPTY_TEMPLATE = (
     "<html><body style='font-family:Arial,sans-serif;color:#333;padding:20px;'>"
     "<h2>🔍 Вакансії — {date_str}</h2>"
@@ -321,17 +327,27 @@ def _build_rows(jobs: list[dict]) -> str:
     return rows
 
 
-def build_email_html(jobs: list[dict], date_str: str) -> str:
-    """Render email_template.html with job data."""
+def _load(filename: str) -> str:
+    return (_TEMPLATES / filename).read_text(encoding="utf-8")
+
+
+def build_email_html(jobs: list[dict], source: str, date_str: str) -> str:
+    icon = SOURCE_ICONS.get(source, "📋")
+
     if not jobs:
-        return _EMPTY_TEMPLATE.format(
+        return _load("email_empty.html").format(
+            header_icon=icon,
+            source=source,
             date_str=date_str,
             score_threshold=SCORE_THRESHOLD,
+            hours_cutoff=HOURS_CUTOFF,
         )
-    return _TEMPLATE_PATH.read_text(encoding="utf-8").format(
+
+    template_file = "email_linkedin.html" if source == "LinkedIn" else "email_dou.html"
+    return _load(template_file).format(
         date_str=date_str,
         job_count=len(jobs),
-        rows=_build_rows(jobs),
+        rows=_build_rows(jobs, "#0077b5" if source == "LinkedIn" else "#e86a33"),
         score_threshold=SCORE_THRESHOLD,
         hours_cutoff=HOURS_CUTOFF,
     )
@@ -383,10 +399,12 @@ async def main():
         # ── Save to dataset ───────────────────────────────────────────────────
         await Actor.push_data(scored)
 
-        # ── Send email ────────────────────────────────────────────────────────
-        html = build_email_html(scored, date_str)
-        subject = f"🔍 Вакансії для тебе — {date_str} ({len(scored)} знайдено)"
-        send_email(html, subject, recipient_email, gmail_user, gmail_password)
+        # ── Send email per source ─────────────────────────────────────────────
+        for source in ("LinkedIn", "DOU"):
+            source_jobs = [j for j in scored if j.get("source") == source]
+            html = build_email_html(source_jobs, source, date_str)
+            subject = f"🔍 {source} вакансії — {date_str} ({len(source_jobs)} знайдено)"
+            send_email(html, subject, recipient_email, gmail_user, gmail_password)
 
         Actor.log.info("✅ Job Hunter Agent completed successfully!")
 

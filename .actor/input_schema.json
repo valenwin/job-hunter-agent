@@ -26,8 +26,7 @@
       "title": "Recipient Email",
       "type": "string",
       "description": "Where to send the daily job report.",
-      "editor": "textfield",
-      "default": "tina.lysenok@gmail.com"
+      "editor": "textfield"
     },
     "apifyToken": {
       "title": "Apify API Token (optional)",
